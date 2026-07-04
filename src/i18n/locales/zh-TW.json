@@ -2821,5 +2821,19 @@
     "expiredHint": "請執行 {{tool}} 命令重新整理登入",
     "queryFailed": "查詢失敗",
     "refresh": "重新整理"
+  },
+  "drift": {
+    "title": "一致性檢查",
+    "recheck": "重新檢查",
+    "autofix": "自動修復 ({{count}})",
+    "fixable": "可自動修復",
+    "clean": "CC Switch 與實際設定之間沒有不一致",
+    "cleanToast": "未發現不一致",
+    "foundToast": "發現 {{count}} 處不一致",
+    "fixedToast": "已自動修復 {{count}} 項",
+    "watcherNote": "背景監視器 (launchd) 也會在變更時自動檢查",
+    "goMcp": "在 MCP 管理中匯入",
+    "goSkills": "開啟技能管理",
+    "actionLabel": "處理"
   }
 }

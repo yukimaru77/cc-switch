@@ -26,6 +26,7 @@ import {
   Shield,
   Cpu,
   LayoutDashboard,
+  AlertTriangle,
 } from "lucide-react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import type { Provider, VisibleApps } from "@/types";
@@ -90,6 +91,10 @@ import ToolsPanel from "@/components/openclaw/ToolsPanel";
 import AgentsDefaultsPanel from "@/components/openclaw/AgentsDefaultsPanel";
 import OpenClawHealthBanner from "@/components/openclaw/OpenClawHealthBanner";
 import HermesMemoryPanel from "@/components/hermes/HermesMemoryPanel";
+import DriftPanel, {
+  type DriftNavTarget,
+} from "@/components/drift/DriftPanel";
+import { useDriftReport } from "@/hooks/useDrift";
 
 type View =
   | "providers"
@@ -105,7 +110,8 @@ type View =
   | "openclawEnv"
   | "openclawTools"
   | "openclawAgents"
-  | "hermesMemory";
+  | "hermesMemory"
+  | "drift";
 
 interface SyncStatusUpdatedPayload {
   source?: string;
@@ -151,6 +157,7 @@ const VALID_VIEWS: View[] = [
   "openclawTools",
   "openclawAgents",
   "hermesMemory",
+  "drift",
 ];
 
 const getInitialView = (): View => {
@@ -243,6 +250,8 @@ function App() {
 
   const promptPanelRef = useRef<any>(null);
   const mcpPanelRef = useRef<any>(null);
+  const { data: driftReport } = useDriftReport();
+  const driftCount = driftReport?.findings?.length ?? 0;
   const skillsPageRef = useRef<any>(null);
   const unifiedSkillsPanelRef = useRef<any>(null);
   const addActionButtonClass =
@@ -880,6 +889,17 @@ function App() {
           );
         case "hermesMemory":
           return <HermesMemoryPanel />;
+        case "drift":
+          return (
+            <DriftPanel
+              onNavigate={(target: DriftNavTarget) => {
+                setCurrentView(target);
+                if (target === "mcp") {
+                  setTimeout(() => mcpPanelRef.current?.openImport(), 150);
+                }
+              }}
+            />
+          );
         case "skills":
           return (
             <UnifiedSkillsPanel
@@ -1154,6 +1174,7 @@ function App() {
                   {currentView === "openclawAgents" &&
                     t("openclaw.agents.title")}
                   {currentView === "hermesMemory" && t("hermes.memory.title")}
+                  {currentView === "drift" && t("drift.title")}
                 </h1>
               </div>
             ) : (
@@ -1503,6 +1524,20 @@ function App() {
                                 title={t("mcp.title")}
                               >
                                 <McpIcon size={16} />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => setCurrentView("drift")}
+                                className="relative text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/5 w-8 px-2"
+                                title={t("drift.title")}
+                              >
+                                <AlertTriangle className="w-4 h-4" />
+                                {driftCount > 0 && (
+                                  <span className="absolute -top-0.5 -right-0.5 min-w-[14px] h-3.5 px-0.5 rounded-full bg-red-500 text-white text-[9px] leading-[14px] text-center">
+                                    {driftCount}
+                                  </span>
+                                )}
                               </Button>
                             </>
                           )}

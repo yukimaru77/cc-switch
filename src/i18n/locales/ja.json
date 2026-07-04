@@ -2849,5 +2849,19 @@
     "expiredHint": "{{tool}}コマンドを実行してログインを更新してください",
     "queryFailed": "クエリに失敗しました",
     "refresh": "更新"
+  },
+  "drift": {
+    "title": "整合性チェック",
+    "recheck": "再チェック",
+    "autofix": "自動修復 ({{count}}件)",
+    "fixable": "自動修復可",
+    "clean": "CC Switch と実体の間に不整合はありません",
+    "cleanToast": "不整合はありません",
+    "foundToast": "{{count}}件の不整合が見つかりました",
+    "fixedToast": "{{count}}件を自動修復しました",
+    "watcherNote": "バックグラウンド監視 (launchd) が変更時にも自動チェックします",
+    "goMcp": "MCP管理で取り込む",
+    "goSkills": "スキル管理を開く",
+    "actionLabel": "対処"
   }
 }

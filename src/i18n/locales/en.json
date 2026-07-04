@@ -2849,5 +2849,19 @@
     "expiredHint": "Run the {{tool}} command to refresh your login",
     "queryFailed": "Query failed",
     "refresh": "Refresh"
+  },
+  "drift": {
+    "title": "Drift Check",
+    "recheck": "Re-check",
+    "autofix": "Auto-fix ({{count}})",
+    "fixable": "auto-fixable",
+    "clean": "No drift between CC Switch and the live configs",
+    "cleanToast": "No drift found",
+    "foundToast": "{{count}} finding(s) detected",
+    "fixedToast": "Auto-fixed {{count}} item(s)",
+    "watcherNote": "A background watcher (launchd) also checks on changes",
+    "goMcp": "Import in MCP",
+    "goSkills": "Open Skills",
+    "actionLabel": "Action"
   }
 }

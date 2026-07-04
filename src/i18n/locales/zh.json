@@ -2849,5 +2849,19 @@
     "expiredHint": "请运行 {{tool}} 命令刷新登录",
     "queryFailed": "查询失败",
     "refresh": "刷新"
+  },
+  "drift": {
+    "title": "一致性检查",
+    "recheck": "重新检查",
+    "autofix": "自动修复 ({{count}})",
+    "fixable": "可自动修复",
+    "clean": "CC Switch 与实际配置之间没有不一致",
+    "cleanToast": "未发现不一致",
+    "foundToast": "发现 {{count}} 处不一致",
+    "fixedToast": "已自动修复 {{count}} 项",
+    "watcherNote": "后台监视器 (launchd) 也会在变更时自动检查",
+    "goMcp": "在 MCP 管理中导入",
+    "goSkills": "打开技能管理",
+    "actionLabel": "处理"
   }
 }
